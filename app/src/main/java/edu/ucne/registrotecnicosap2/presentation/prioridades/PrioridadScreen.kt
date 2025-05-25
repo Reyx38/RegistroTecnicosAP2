@@ -73,12 +73,12 @@ fun PrioridadBodyScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = if ( uiState.prioridadId != 0) "Editar prioridad" else "Registrar prioridad",
+                        text = if ( uiState.prioridadId != null) "Editar prioridad" else "Registrar prioridad",
                         style = MaterialTheme.typography.titleLarge
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = { goBack() }) {
+                    IconButton(onClick = goBack ) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Volver")
                     }
                 }
@@ -120,7 +120,6 @@ fun PrioridadBodyScreen(
                         )
                     }
 
-                    // Campo de entrada para descripción
                     OutlinedTextField(
                         label = { Text("Descripción") },
                         value = uiState.descripcion!!,
@@ -131,7 +130,6 @@ fun PrioridadBodyScreen(
                         singleLine = true,
                     )
 
-                    // Mensaje de error
                     AnimatedVisibility(visible = uiState.descripcionErrorMensaje != null) {
                         Text(
                             text = uiState.descripcionErrorMensaje ?: "",
@@ -169,7 +167,6 @@ fun PrioridadBodyScreen(
                         Button(
                             onClick = {
                                 onEvent(PrioridadEvent.Save)
-                                goBack()
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary

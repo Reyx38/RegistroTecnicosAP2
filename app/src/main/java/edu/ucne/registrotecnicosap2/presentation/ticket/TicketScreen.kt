@@ -34,6 +34,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,7 +58,10 @@ fun TicketScreen(
     goBack: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
+    LaunchedEffect(ticketId) {
+        if (ticketId != null)
+            viewModel.getTicketById(ticketId)
+    }
     TicketBodyScreen(
         uiState,
         viewModel::onEvent,
@@ -202,7 +206,7 @@ fun TicketBodyScreen(
                                 DropdownMenuItem(
                                     text = { Text(text = "${tecnico?.nombre}") },
                                     onClick = {
-                                        tecnicoSeleccionado = tecnico
+                                        onEvent(TicketEvent.tecnicoIdChage(tecnico?.tecnicoId!!))
                                         expandedTecnico = false
                                     }
                                 )
@@ -233,7 +237,7 @@ fun TicketBodyScreen(
                                 DropdownMenuItem(
                                     text = { Text(text = "${prioridad?.descripcion}") },
                                     onClick = {
-                                        prioridadSeleccionada = prioridad
+                                        onEvent(TicketEvent.prioridadIdChage(prioridad?.prioridadId!!))
                                         expandedPrioridad = false
                                     }
                                 )
@@ -294,7 +298,6 @@ fun TicketBodyScreen(
                         Button(
                             onClick = {
                                 onEvent(TicketEvent.Save)
-                                goBack()
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary

@@ -32,7 +32,9 @@ fun TecnicoListScreen(
         uiState,
         createTecnico,
         onEditTecnico,
-        onDeleteTecnico = { tecnico -> viewModel.onEvent(TecnicoEvent.Delete)
+        onDeleteTecnico = { id ->
+            viewModel.onEvent(TecnicoEvent.TecnicoChange(id))
+            viewModel.onEvent(TecnicoEvent.Delete)
         }
 
     )
@@ -44,11 +46,12 @@ fun TecnicoListBodyScreen(
     uiState: TecnicoUiState,
     createTecnico: () -> Unit,
     onEditTecnico: (Int?) -> Unit,
-    onDeleteTecnico: (TecnicoEntity) -> Unit,
+    onDeleteTecnico: (Int) -> Unit,
 
-) {
+    ) {
+
     var showDialog by remember { mutableStateOf(false) }
-    var tecnicoDelete by remember { mutableStateOf<TecnicoEntity?>(null) }
+    var tecnicoDelete by remember { mutableStateOf<Int?>(null) }
 
     Scaffold(
         topBar = {
@@ -103,13 +106,14 @@ fun TecnicoListBodyScreen(
 
         // Diálogo de confirmación
         if (showDialog) {
+            val tecnico = uiState.tecnicos.firstOrNull { it.tecnicoId == tecnicoDelete }
             AlertDialog(
                 onDismissRequest = { showDialog = false },
                 title = { Text("Confirmar eliminación") },
-                text = { Text("¿Estás seguro de que deseas eliminar a $?") },
+                text = { Text("¿Estás seguro de que deseas eliminar a ${tecnico?.nombre}?") },
                 confirmButton = {
                     TextButton(onClick = {
-                        tecnicoDelete?.let { onDeleteTecnico(it) }
+                        tecnico?.let { onDeleteTecnico(it.tecnicoId!!) }
                         showDialog = false
                     }) {
                         Text("Sí")
@@ -130,7 +134,7 @@ fun TecnicoListBodyScreen(
 private fun TecnicoRow(
     tecnico: TecnicoEntity?,
     onEdit: (Int?) -> Unit,
-    onDelete: () -> Unit
+    onDelete: (Int) -> Unit
 ) {
     val formatoMoneda = NumberFormat.getCurrencyInstance(Locale("es", "DO"))
 
@@ -173,7 +177,7 @@ private fun TecnicoRow(
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
-                IconButton(onClick = onDelete) {
+                IconButton(onClick = {onDelete(tecnico?.tecnicoId!!)} ) {
                     Icon(
                         imageVector = Icons.Default.Delete,
                         contentDescription = "Eliminar",

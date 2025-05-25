@@ -28,7 +28,7 @@ class PrioridadViewModel @Inject constructor(
             is PrioridadEvent.PrioridadIdChange -> onPrioridadIdChange(event.prioridadId)
             is PrioridadEvent.DescripcionChange -> onDescripcionChange(event.descripcion)
             PrioridadEvent.New -> newPrioridades()
-            PrioridadEvent.Save -> savePrioriddes()
+            PrioridadEvent.Save -> savePrioridades()
             PrioridadEvent.Delete -> deletePrioridad()
 
         }
@@ -60,7 +60,7 @@ class PrioridadViewModel @Inject constructor(
         }
     }
 
-    fun savePrioriddes() {
+    fun savePrioridades() {
         viewModelScope.launch {
             if (_uiState.value.descripcion!!.isBlank()) {
                 _uiState.update {
@@ -68,9 +68,10 @@ class PrioridadViewModel @Inject constructor(
                         descripcionErrorMensaje = "La descripcion no puede estar vacia"
                     )
                 }
-            } else {
-                prioridadRepository.save(_uiState.value.toEntity())
+                return@launch
             }
+            prioridadRepository.save(_uiState.value.toEntity())
+            newPrioridades()
         }
     }
 

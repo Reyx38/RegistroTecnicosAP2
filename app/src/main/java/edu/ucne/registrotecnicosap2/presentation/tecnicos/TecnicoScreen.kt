@@ -25,11 +25,8 @@ fun TecnicoScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(tecnicoId) {
-        tecnicoId?.let {
-            if (it > 0) {
-                viewModel.getTecnicoById(tecnicoId)
-            }
-        }
+        if (tecnicoId != null)
+            viewModel.getTecnicoById(tecnicoId)
     }
     TecnicoBodyScreen(
         uiState = uiState,
@@ -50,12 +47,12 @@ fun TecnicoBodyScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = if (uiState.tecnicoId != 0) "Editar técnico" else "Registrar técnico",
+                        text = if (uiState.tecnicoId != null) "Editar técnico" else "Registrar técnico",
                         style = MaterialTheme.typography.titleLarge
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = { goBack }) {
+                    IconButton(onClick =  goBack ) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Volver")
                     }
                 }
@@ -130,8 +127,6 @@ fun TecnicoBodyScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(24.dp))
-
                     AnimatedVisibility(visible = uiState.sueldoErrorMessage != null) {
                         Text(
                             text = uiState.sueldoErrorMessage ?: "",
@@ -171,7 +166,8 @@ fun TecnicoBodyScreen(
                         Button(
                             onClick = {
                                 onEvent(TecnicoEvent.Save)
-                                goBack()
+                                if (uiState.nombre.isNullOrBlank())
+                                    goBack()
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary

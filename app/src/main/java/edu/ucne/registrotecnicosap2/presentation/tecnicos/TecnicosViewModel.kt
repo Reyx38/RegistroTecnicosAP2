@@ -90,17 +90,20 @@ class TecnicosViewModel @Inject constructor(
                     )
                 }
 
-            } else {
-                if (_uiState.value.sueldoHora!! < 0.0f) {
-                    _uiState.update {
-                        it.copy(
-                            sueldoErrorMessage = "El sueldo no puede ser menor a cero"
-                        )
-                    }
-                } else {
-                    tecnicoRepository.save(_uiState.value.toEntity())
-                }
+                return@launch
             }
+            if (_uiState.value.sueldoHora!! <= 0.0f) {
+                _uiState.update {
+                    it.copy(
+                        sueldoErrorMessage = "El sueldo no puede ser igual o menor a cero"
+                    )
+                }
+                return@launch
+            }
+
+            tecnicoRepository.save(_uiState.value.toEntity())
+            new()
+
         }
     }
 
@@ -123,6 +126,7 @@ class TecnicosViewModel @Inject constructor(
     fun deleteTecnico() {
         viewModelScope.launch {
             tecnicoRepository.delete(_uiState.value.toEntity())
+            getTecnico()
         }
     }
 

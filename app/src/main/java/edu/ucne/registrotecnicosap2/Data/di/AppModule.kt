@@ -30,4 +30,6 @@ object AppModule {
     fun providePrioridaDao(tecnicoDb: TecnicoDb) = tecnicoDb.prioridadDao()
     @Provides
     fun  provideTicketDao(tecnicoDb: TecnicoDb) = tecnicoDb.ticketDao()
+    @Provides
+    fun  provideMensajeDao(tecnicoDb: TecnicoDb) = tecnicoDb.mensajeDao()
 }

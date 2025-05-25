@@ -29,7 +29,10 @@ fun PrioridadesListScreen(
         uiState,
         createPrioridad,
         onEdit,
-        onDelete = {viewModel.onEvent(PrioridadEvent.Delete)}
+        onDelete = {
+            viewModel.onEvent(PrioridadEvent.PrioridadIdChange(it))
+            viewModel.onEvent(PrioridadEvent.Delete)
+        }
     )
 }
 
@@ -39,10 +42,10 @@ fun PrioridadesListBodyScreen(
     uiState: PrioridadUiState,
     createPrioridad: () -> Unit,
     onEdit: (Int?) -> Unit,
-    onDelete: (PrioridadEntity) -> Unit,
+    onDelete: (Int) -> Unit,
 ) {
     var showDialog by remember { mutableStateOf(false) }
-    var prioridadByEliminar by remember { mutableStateOf<PrioridadEntity?>(null) }
+    var prioridadId by remember { mutableStateOf<Int?>(null) }
 
     Scaffold(
         topBar = {
@@ -56,7 +59,7 @@ fun PrioridadesListBodyScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick =  createPrioridad ) {
+            FloatingActionButton(onClick = createPrioridad) {
                 Icon(Icons.Filled.Add, contentDescription = "Agregar Nuevo")
             }
         },
@@ -85,7 +88,7 @@ fun PrioridadesListBodyScreen(
                             it,
                             onEdit,
                             onDelete = {
-                                prioridadByEliminar = it
+                                prioridadId = it
                                 showDialog = true
                             }
                         )
@@ -96,14 +99,16 @@ fun PrioridadesListBodyScreen(
         }
 
         // Diálogo de confirmación
-        if (showDialog && prioridadByEliminar != null) {
+        if (showDialog ) {
+            val prioridadByEliminar = uiState.prioridades.firstOrNull { it?.prioridadId == prioridadId }
+
             AlertDialog(
                 onDismissRequest = { showDialog = false },
                 title = { Text("Confirmar eliminación") },
                 text = { Text("¿Estás seguro de que deseas eliminar la prioridad \"${prioridadByEliminar?.descripcion}\"?") },
                 confirmButton = {
                     TextButton(onClick = {
-                        prioridadByEliminar?.let { onDelete(it) }
+                        prioridadByEliminar?.let { onDelete(it.prioridadId!!) }
                         showDialog = false
                     }) {
                         Text("Sí")
@@ -123,7 +128,7 @@ fun PrioridadesListBodyScreen(
 private fun PrioridadRow(
     prioridad: PrioridadEntity?,
     onEdit: (Int?) -> Unit,
-    onDelete: () -> Unit
+    onDelete: (Int) -> Unit
 ) {
     Card(
         modifier = Modifier
@@ -163,7 +168,7 @@ private fun PrioridadRow(
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
-                IconButton(onClick = { onDelete() }) {
+                IconButton(onClick = { onDelete(prioridad?.prioridadId!!) }) {
                     Icon(
                         imageVector = Icons.Default.Delete,
                         contentDescription = "Eliminar",

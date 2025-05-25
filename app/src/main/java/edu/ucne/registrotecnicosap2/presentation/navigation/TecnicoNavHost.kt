@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import edu.ucne.registrotecnicosap2.presentation.mensaje.TicketComentariosScreen
 import edu.ucne.registrotecnicosap2.presentation.prioridades.PrioridadScreen
 import edu.ucne.registrotecnicosap2.presentation.prioridades.PrioridadesListScreen
 import edu.ucne.registrotecnicosap2.presentation.tecnicos.TecnicoListScreen
@@ -78,6 +79,9 @@ fun TecnicoNavHost(
                 },
                 createTicket = {
                     navHostController.navigate(Screen.Ticket(0))
+                },
+                onViewComments = { ticketId, asunto ->
+                    navHostController.navigate(Screen.Mensaje(ticketId, asunto))
                 }
 
             )
@@ -88,8 +92,22 @@ fun TecnicoNavHost(
                 ticketId = ticketId,
                 goBack = {
                     navHostController.navigateUp()
-                }
+                } ,
+
             )
         }
+
+        composable < Screen.Mensaje>{ backStack ->
+            val args = backStack.toRoute<Screen.Mensaje>()
+            TicketComentariosScreen(
+                ticketId = args.ticketId!!,
+                ticketAsunto = args.ticketAsunto,
+                onBack = {
+                    navHostController.navigateUp()
+                }
+            )
+
+        }
+
     }
 }
