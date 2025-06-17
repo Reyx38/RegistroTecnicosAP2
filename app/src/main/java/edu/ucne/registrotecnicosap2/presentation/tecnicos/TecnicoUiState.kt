@@ -1,6 +1,6 @@
 package edu.ucne.registrotecnicosap2.presentation.tecnicos
 
-import edu.ucne.registrotecnicosap2.Data.Entities.TecnicoEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.TecnicoEntity
 
 data class TecnicoUiState (
     val tecnicoId: Int? = null,

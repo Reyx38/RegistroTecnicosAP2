@@ -94,6 +94,12 @@ fun HomeScreen(
                 icon = Icons.Default.List,
                 onClick = { navController?.navigate(Screen.TicketList) }
             )
+            HomeMenuCard(
+                title = "Suplidores",
+                description = "Gestión de suplidores registrados",
+                icon = Icons.Default.Person,
+                onClick = { navController?.navigate(Screen.SuplidorList) }
+            )
         }
     }
 }

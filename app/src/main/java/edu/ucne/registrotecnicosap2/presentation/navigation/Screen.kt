@@ -20,4 +20,8 @@ sealed class Screen{
     data class  Ticket (val ticketId: Int?) : Screen()
     @Serializable
     data class  Mensaje (val ticketId: Int?, val ticketAsunto: String) : Screen()
+    @Serializable
+    data object SuplidorList : Screen()
+    @Serializable
+    data class  Suplidor (val suplidorId:  Int?) : Screen()
 }

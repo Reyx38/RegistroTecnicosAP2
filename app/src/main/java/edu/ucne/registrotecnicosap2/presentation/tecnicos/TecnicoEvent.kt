@@ -1,3 +1,4 @@
+
 package edu.ucne.registrotecnicosap2.presentation.tecnicos
 
 sealed interface TecnicoEvent {

@@ -1,7 +1,7 @@
 package edu.ucne.registrotecnicosap2.Data.repository
 
-import edu.ucne.registrotecnicosap2.Data.Dao.PrioridadDao
-import edu.ucne.registrotecnicosap2.Data.Entities.PrioridadEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Dao.PrioridadDao
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.PrioridadEntity
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton

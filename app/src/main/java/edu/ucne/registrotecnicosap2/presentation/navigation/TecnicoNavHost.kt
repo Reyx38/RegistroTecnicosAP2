@@ -5,9 +5,11 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import edu.ucne.registrotecnicosap2.presentation.Suplidor.SuplidorScreen
 import edu.ucne.registrotecnicosap2.presentation.mensaje.TicketComentariosScreen
 import edu.ucne.registrotecnicosap2.presentation.prioridades.PrioridadScreen
 import edu.ucne.registrotecnicosap2.presentation.prioridades.PrioridadesListScreen
+import edu.ucne.registrotecnicosap2.presentation.suplidores.SuplidorListScreen
 import edu.ucne.registrotecnicosap2.presentation.tecnicos.TecnicoListScreen
 import edu.ucne.registrotecnicosap2.presentation.tecnicos.TecnicoScreen
 import edu.ucne.registrotecnicosap2.presentation.ticket.TicketListScreen
@@ -107,6 +109,27 @@ fun TecnicoNavHost(
                 }
             )
 
+        }
+        composable<Screen.SuplidorList> {
+            SuplidorListScreen(
+                createSuplidor = {
+                    navHostController.navigate(Screen.Suplidor(0))
+                },
+                onEditSuplidor = { suplidorId ->
+                    navHostController.navigate(Screen.Suplidor(suplidorId))
+                }
+
+            )
+        }
+
+        composable<Screen.Suplidor> { backStack ->
+            val suplidorId = backStack.toRoute<Screen.Suplidor>().suplidorId
+            SuplidorScreen(
+                suplidorId = suplidorId,
+                goBack = {
+                    navHostController.navigateUp()
+                }
+            )
         }
 
     }

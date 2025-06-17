@@ -1,4 +1,4 @@
-package edu.ucne.registrotecnicosap2.Data.Database
+package edu.ucne.registrotecnicosap2.Data.Local.Database
 
 import androidx.room.TypeConverter
 import java.util.Date

@@ -10,13 +10,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import edu.ucne.registrotecnicosap2.Data.Entities.PrioridadEntity
-import edu.ucne.registrotecnicosap2.Data.Entities.TecnicoEntity
-import edu.ucne.registrotecnicosap2.Data.Entities.TicketEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.PrioridadEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.TecnicoEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.TicketEntity
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -164,133 +164,80 @@ fun TicketRow(
                 .fillMaxWidth()
                 .padding(12.dp)
         ) {
+            // Primera fila: Número de ticket y fecha
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(modifier = Modifier.weight(2f)) {
-                    Text(
-                        text = "ID: ${ticket?.ticketId}",
-                        style = MaterialTheme.typography.labelSmall
-                    )
-                    Text(
-                        text = ticket?.asunto ?: "",
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(onClick = {
-                        ticket?.ticketId?.let { id ->
-                            onViewComments(id, ticket.asunto ?: "")
-                        }
-                    }) {
-                        Icon(
-                            imageVector = Icons.Default.Email,
-                            contentDescription = "Comentarios",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    IconButton(onClick = { onEdit(ticket?.ticketId) }) {
-                        Icon(
-                            imageVector = Icons.Default.Edit,
-                            contentDescription = "Editar",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    IconButton(onClick = { onDelete(ticket?.ticketId) }) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = "Eliminar",
-                            tint = MaterialTheme.colorScheme.error
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(4.dp))
-            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.Top
-            ) {
                 Text(
-                    text = "Descripción: ",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    overflow = TextOverflow.Ellipsis
+                    text = "Ticket #: ${ticket?.ticketId}",
+                    style = MaterialTheme.typography.bodyMedium
                 )
+
                 Text(
-                    text = ticket?.descripcion ?: "",
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
+                    text = dateFormatted,
+                    style = MaterialTheme.typography.bodySmall
                 )
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
+            // Información del cliente y asunto
+            Text(
+                text = "Cliente: ${ticket?.cliente ?: ""}",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = "Asunto: ${ticket?.asunto ?: ""}",
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Fila de botones de acción
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.End
             ) {
-                Column {
-                    Text(
-                        text = "Fecha:",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = dateFormatted,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-
-                Column {
-                    Text(
-                        text = "Técnico:",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = tecnicoNombre,
-                        style = MaterialTheme.typography.bodySmall
+                IconButton(
+                    onClick = {
+                        ticket?.ticketId?.let { id ->
+                            onViewComments(id, ticket.asunto ?: "")
+                        }
+                    },
+                    modifier = Modifier.size(24.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Email,
+                        contentDescription = "Comentarios",
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
 
-                Column {
-                    Text(
-                        text = "Prioridad:",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = prioridadNombre,
-                        style = MaterialTheme.typography.bodySmall
+                IconButton(
+                    onClick = { onEdit(ticket?.ticketId) },
+                    modifier = Modifier.size(24.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = "Editar",
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
 
-                Column {
-                    Text(
-                        text = "Cliente:",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = ticket?.cliente ?: "",
-                        style = MaterialTheme.typography.bodySmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                IconButton(
+                    onClick = { onDelete(ticket?.ticketId) },
+                    modifier = Modifier.size(24.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Eliminar",
+                        tint = MaterialTheme.colorScheme.error
                     )
                 }
             }

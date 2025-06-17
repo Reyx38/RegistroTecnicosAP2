@@ -4,14 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 
-import edu.ucne.registrotecnicosap2.Data.Entities.TicketEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.TicketEntity
 import edu.ucne.registrotecnicosap2.Data.repository.PrioridadRepository
 import edu.ucne.registrotecnicosap2.Data.repository.TecnicoRepository
 import edu.ucne.registrotecnicosap2.Data.repository.TicketRepository
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Date

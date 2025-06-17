@@ -1,6 +1,6 @@
 package edu.ucne.registrotecnicosap2.presentation.prioridades
 
-import edu.ucne.registrotecnicosap2.Data.Entities.PrioridadEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.PrioridadEntity
 
 data class PrioridadUiState (
     val prioridadId: Int? = null,

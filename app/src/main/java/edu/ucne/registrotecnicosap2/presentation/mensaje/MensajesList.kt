@@ -16,7 +16,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import edu.ucne.registrotecnicosap2.Data.Entities.MensajeEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.MensajeEntity
 import java.text.SimpleDateFormat
 import java.util.*
 import androidx.compose.foundation.lazy.items

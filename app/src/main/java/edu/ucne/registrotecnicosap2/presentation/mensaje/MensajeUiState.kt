@@ -1,6 +1,6 @@
 package edu.ucne.registrotecnicosap2.presentation.mensaje
 
-import edu.ucne.registrotecnicosap2.Data.Entities.MensajeEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.MensajeEntity
 import java.util.Date
 
 data class MensajeUiState(

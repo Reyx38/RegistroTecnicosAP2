@@ -1,4 +1,4 @@
-package edu.ucne.registrotecnicosap2.Data.di
+package edu.ucne.registrotecnicosap2.di
 
 import android.content.Context
 import androidx.room.Room
@@ -7,7 +7,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import edu.ucne.registrotecnicosap2.Data.Database.TecnicoDb
+import edu.ucne.registrotecnicosap2.Data.Local.Database.TecnicoDb
 import javax.inject.Singleton
 
 

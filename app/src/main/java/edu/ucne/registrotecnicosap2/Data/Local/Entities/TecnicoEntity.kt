@@ -1,4 +1,4 @@
-package edu.ucne.registrotecnicosap2.Data.Entities
+package edu.ucne.registrotecnicosap2.Data.Local.Entities
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 

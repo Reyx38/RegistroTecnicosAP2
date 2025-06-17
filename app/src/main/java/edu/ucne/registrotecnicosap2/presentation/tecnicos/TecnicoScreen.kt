@@ -190,7 +190,7 @@ fun TecnicoBodyScreen(
 }
 
 
-@Preview(showBackground = true, showSystemUi = true)
+@Preview
 @Composable
 fun PreviewTecnicoScreenWithErrors() {
     val mockUiState = TecnicoUiState(
