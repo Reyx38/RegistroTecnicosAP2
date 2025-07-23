@@ -1,5 +1,8 @@
 package edu.ucne.registrotecnicosap2.Data.repository
 
+import edu.ucne.registrotecnicosap2.Data.Local.Dao.SuplidorDao
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.SuplidorEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.toEntity
 import edu.ucne.registrotecnicosap2.Data.Remote.Dto.SuplidorDto
 import edu.ucne.registrotecnicosap2.Data.Remote.RemoteDataSource
 import edu.ucne.registrotecnicosap2.Data.Remote.Resource
@@ -9,27 +12,32 @@ import javax.inject.Inject
 
 
 class SuplidorRepository @Inject constructor(
-    private val remoteDataSource: RemoteDataSource
+    private val remoteDataSource: RemoteDataSource,
+    private val suplidorDao: SuplidorDao
 ) {
 
     fun getSuplidores(): Flow<Resource<List<SuplidorDto>>> {
         return flow {
+            var listasSuplidores: List<SuplidorDto> = emptyList()
             try {
                 emit(Resource.Loading())
                 val suplidores = remoteDataSource.getSuplidores()
-                if (suplidores.isNotEmpty()) {
-                    emit(Resource.Success(suplidores))
-                } else {
-                    emit(Resource.Error("No se encontraron suplidores"))
+                 val listaSuplidores = suplidores.map {
+                    it.toEntity()
                 }
+                suplidorDao.save(listaSuplidores)
+                listasSuplidores = suplidores
+
             } catch (e: Exception) {
 
                 emit(Resource.Error("Error: ${e.localizedMessage ?: "Error desconocido"}"))
             }
+            emit(Resource.Success(listasSuplidores))
+
         }
     }
 
-    fun getVehiculo(id: Int): Flow<Resource<SuplidorDto>> {
+    fun getSuplidor(id: Int): Flow<Resource<SuplidorDto>> {
         return flow {
             try {
                 emit(Resource.Loading())

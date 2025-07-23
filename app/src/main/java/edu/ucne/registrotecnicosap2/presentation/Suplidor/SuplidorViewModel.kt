@@ -37,14 +37,14 @@ class SuplidorViewModel @Inject constructor(
     fun getSuplidor(SuplidorId : Int?){
         viewModelScope.launch {
             if (SuplidorId!! > 0) {
-                suplidoresRepository.getVehiculo(SuplidorId).collect { resource ->
+                suplidoresRepository.getSuplidor(SuplidorId).collect { resource ->
                     when (resource) {
                         is Resource.Success -> {
                             val suplidor = resource.data
                             _uiState.update {
                                 it.copy(
                                     suplidoresId = suplidor?.suplidorId,
-                                    nombre = suplidor?.Nombre ?: "",
+                                    nombre = suplidor?.nombre ?: "",
                                     precio = suplidor?.precio ?: 0.0,
                                     isLoading = false,
                                     errorMessage = null
@@ -135,7 +135,7 @@ class SuplidorViewModel @Inject constructor(
             suplidoresRepository.editSuplidor(
                 SuplidorDto(
                     suplidorId = _uiState.value.suplidoresId ?: 0,
-                    Nombre = _uiState.value.nombre ?: "",
+                    nombre = _uiState.value.nombre ?: "",
                     precio = _uiState.value.precio
                 )
             )
@@ -177,7 +177,7 @@ class SuplidorViewModel @Inject constructor(
 
     fun SuplidoresUiState.toEntity() = SuplidorDto(
         suplidorId = suplidoresId ?: 0,
-        Nombre = nombre ?: "",
+        nombre = nombre ?: "",
         precio = precio
     )
 

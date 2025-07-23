@@ -162,7 +162,7 @@ fun SuplidorListBodyScreen(
             AlertDialog(
                 onDismissRequest = { showDialog = false },
                 title = { Text("Confirmar eliminación") },
-                text = { Text("¿Estás seguro de que deseas eliminar el suplidor ${suplidor?.Nombre}?") },
+                text = { Text("¿Estás seguro de que deseas eliminar el suplidor ${suplidor?.nombre}?") },
                 confirmButton = {
                     TextButton(onClick = {
                         suplidor?.let { onDeleteSuplidor(it.suplidorId!!) }
@@ -211,7 +211,7 @@ private fun SuplidorRow(
                     style = MaterialTheme.typography.labelSmall
                 )
                 Text(
-                    text = suplidor?.Nombre ?: "",
+                    text = suplidor?.nombre ?: "",
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
@@ -250,17 +250,17 @@ fun PreviewSuplidorList() {
     val suplidores = listOf(
         SuplidorDto(
             suplidorId = 1,
-            Nombre = "Ferretería El Martillo",
+            nombre = "Ferretería El Martillo",
             precio = 15000.0
         ),
         SuplidorDto(
             suplidorId = 2,
-            Nombre = "Distribuidora Central",
+            nombre = "Distribuidora Central",
             precio = 25000.0
         ),
         SuplidorDto(
             suplidorId = 3,
-            Nombre = "Suministros Técnicos",
+            nombre = "Suministros Técnicos",
             precio = 18500.0
         )
     )

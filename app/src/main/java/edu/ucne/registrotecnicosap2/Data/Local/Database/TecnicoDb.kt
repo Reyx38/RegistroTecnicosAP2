@@ -7,8 +7,10 @@ import edu.ucne.registrotecnicosap2.Data.Local.Dao.MensajeDao
 import edu.ucne.registrotecnicosap2.Data.Local.Dao.PrioridadDao
 import edu.ucne.registrotecnicosap2.Data.Local.Dao.TecnicoDao
 import edu.ucne.registrotecnicosap2.Data.Local.Dao.TicketDao
+import edu.ucne.registrotecnicosap2.Data.Local.Dao.SuplidorDao
 import edu.ucne.registrotecnicosap2.Data.Local.Entities.MensajeEntity
 import edu.ucne.registrotecnicosap2.Data.Local.Entities.PrioridadEntity
+import edu.ucne.registrotecnicosap2.Data.Local.Entities.SuplidorEntity
 import edu.ucne.registrotecnicosap2.Data.Local.Entities.TecnicoEntity
 import edu.ucne.registrotecnicosap2.Data.Local.Entities.TicketEntity
 
@@ -18,8 +20,9 @@ import edu.ucne.registrotecnicosap2.Data.Local.Entities.TicketEntity
         PrioridadEntity::class,
         TicketEntity::class,
         MensajeEntity::class,
+        SuplidorEntity::class
     ],
-    version = 7,
+    version = 8,
     exportSchema = false
 )
 
@@ -29,4 +32,5 @@ abstract class TecnicoDb : RoomDatabase() {
     abstract fun prioridadDao(): PrioridadDao
     abstract fun ticketDao(): TicketDao
     abstract fun mensajeDao(): MensajeDao
+    abstract fun suplidorDao(): SuplidorDao
 }
